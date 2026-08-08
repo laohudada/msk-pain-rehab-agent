@@ -1,0 +1,989 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>肌肉骨骼疼痛 — 家庭康复训练演示</title>
+<style>
+:root {
+  --bg: #f0f4f8;
+  --card: #ffffff;
+  --primary: #2c7a7b;
+  --accent: #e8563e;
+  --text: #2d3748;
+  --muted: #718096;
+  --border: #e2e8f0;
+  --shadow: 0 4px 24px rgba(0,0,0,.07);
+  --radius: 16px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
+.container {
+  max-width: 1100px;
+  width: 100%;
+}
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.header h1 {
+  font-size: 2rem;
+  color: var(--primary);
+  letter-spacing: .02em;
+}
+.header .sub {
+  color: var(--muted);
+  font-size: .95rem;
+  margin-top: 6px;
+}
+
+/* Category pills */
+.categories {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.cat-btn {
+  padding: 10px 22px;
+  border-radius: 50px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cat-btn:hover { border-color: var(--primary); color: var(--primary); }
+.cat-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.cat-icon { font-size: 1.3rem; }
+
+/* Main card */
+.main-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 32px 32px;
+  margin-bottom: 20px;
+}
+
+/* Exercise row */
+.exercise-row {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Canvas area */
+.canvas-wrap {
+  flex: 0 0 420px;
+  position: relative;
+}
+.canvas-wrap canvas {
+  display: block;
+  border-radius: 12px;
+  background: #f7fafc;
+  border: 1px solid var(--border);
+}
+
+/* Info area */
+.info-panel {
+  flex: 1;
+  min-width: 280px;
+}
+.info-panel h2 {
+  font-size: 1.35rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.info-panel .eng {
+  font-size: .85rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.info-panel .desc {
+  line-height: 1.75;
+  font-size: .95rem;
+  margin-bottom: 14px;
+}
+
+/* Instructions list */
+.instructions {
+  list-style: none;
+  margin-bottom: 16px;
+}
+.instructions li {
+  padding: 7px 0 7px 26px;
+  position: relative;
+  font-size: .92rem;
+  line-height: 1.6;
+}
+.instructions li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Badge pills */
+.pills {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.pill {
+  background: #e6fffa;
+  color: #234e52;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.pill.caution {
+  background: #fff5f5;
+  color: #c53030;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.ctrl-btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: all .15s;
+}
+.ctrl-btn:hover { border-color: var(--primary); }
+.ctrl-btn.primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.ctrl-btn.accent {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.countdown {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+/* Exercise selector tabs */
+.ex-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.ex-tab {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-size: .82rem;
+  transition: all .15s;
+}
+.ex-tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Tips box */
+.tips-box {
+  background: #fffbeb;
+  border: 1px solid #fbd38d;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 20px;
+}
+.tips-box h4 {
+  font-size: .9rem;
+  color: #c05621;
+  margin-bottom: 6px;
+}
+.tips-box p {
+  font-size: .85rem;
+  line-height: 1.6;
+  color: #744210;
+}
+
+/* Responsive */
+@media (max-width: 780px) {
+  .exercise-row { flex-direction: column; align-items: center; }
+  .canvas-wrap { flex: 0 0 auto; }
+  .canvas-wrap canvas { width: 100%; height: auto; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>🏥 肌肉骨骼疼痛 · 家庭康复训练</h1>
+    <p class="sub">循证动作演示 · 每天10-15分钟 · 缓慢轻柔、无痛原则</p>
+  </div>
+
+  <!-- Body region selector -->
+  <div class="categories" id="categories">
+    <button class="cat-btn active" data-region="neck">🤕 颈部</button>
+    <button class="cat-btn" data-region="shoulder">💪 肩部</button>
+    <button class="cat-btn" data-region="back">🧘 腰背</button>
+    <button class="cat-btn" data-region="knee">🦵 膝关节</button>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-card">
+    <div class="exercise-tabs" id="exTabs"></div>
+    <div class="exercise-row">
+      <div class="canvas-wrap">
+        <canvas id="canvas" width="420" height="340"></canvas>
+      </div>
+      <div class="info-panel" id="infoPanel"></div>
+    </div>
+  </div>
+
+  <!-- Global tips -->
+  <div class="tips-box" id="tipsBox">
+    <h4>💡 通用安全提醒</h4>
+    <p>所有训练均应在<span style="font-weight:700">无痛范围</span>内进行。如果某动作引发疼痛、麻木或不适加重，请立即停止并咨询医生或物理治疗师。急性期（红、肿、热、痛明显时）以休息和冰敷为主，不宜做主动训练。</p>
+  </div>
+
+</div>
+
+<script>
+// ======= DATA =======
+const DATA = {
+  neck: {
+    label: "颈部康复",
+    tips: "颈部训练时保持肩膀放松下沉，不要耸肩。动作务必缓慢，避免快速甩头。",
+    exercises: [
+      {
+        id: "chin-tuck",
+        name: "缩下巴 (Chin Tuck)",
+        eng: "Deep Cervical Flexor Activation",
+        desc: "激活深层颈屈肌，改善头前伸姿势。适用于颈椎不适、上交叉综合征。",
+        instructions: [
+          "坐直或站直，目视前方",
+          "下巴水平向后收，像做'双下巴'",
+          "保持5秒后缓慢放松",
+          "重复10次，每天2-3组"
+        ],
+        pills: [{text:"等长收缩",c:""},{text:"10次×3组",c:""}],
+        anim: "chinTuck"
+      },
+      {
+        id: "neck-rotation",
+        name: "颈部旋转 (Neck Rotation)",
+        eng: "Cervical Rotation Mobilization",
+        desc: "改善颈椎旋转活动度，缓解颈部僵硬。",
+        instructions: [
+          "坐直，肩膀放松",
+          "缓慢转头看向左肩方向",
+          "感到轻度牵拉感时停住，保持10秒",
+          "缓慢回正，换右侧。每侧5次"
+        ],
+        pills: [{text:"活动度训练",c:""},{text:"每侧5次",c:""}],
+        anim: "neckRotation"
+      },
+      {
+        id: "neck-side-bend",
+        name: "颈部侧屈拉伸 (Side Bend)",
+        eng: "Lateral Cervical Flexion Stretch",
+        desc: "拉伸斜方肌上束和斜角肌，缓解颈部侧方紧张。",
+        instructions: [
+          "坐直，右手轻轻放在头部左侧",
+          "轻柔将头向右肩方向倾斜，不要用力拉",
+          "感到左侧牵拉感时保持15-20秒",
+          "换边。每侧3次"
+        ],
+        pills: [{text:"静态拉伸",c:""},{text:"每侧15-20秒",c:""}],
+        anim: "neckSideBend"
+      }
+    ]
+  },
+  shoulder: {
+    label: "肩部康复",
+    tips: "肩部训练避免耸肩代偿。肩峰下撞击或肩袖损伤急性期请在治疗师指导下进行。",
+    exercises: [
+      {
+        id: "pendulum",
+        name: "钟摆运动 (Pendulum)",
+        eng: "Codman Pendulum Exercise",
+        desc: "利用重力进行肩关节被动活动，适用于肩周炎（冻结肩）和肩袖术后早期康复。",
+        instructions: [
+          "健侧手扶桌面，弯腰使患侧手臂自然下垂",
+          "利用身体晃动带动手臂画小圈",
+          "顺时针10圈、逆时针10圈",
+          "每天2-3次。圈由小逐渐变大"
+        ],
+        pills: [{text:"被动活动",c:""},{text:"各10圈",c:""}],
+        anim: "pendulum"
+      },
+      {
+        id: "wall-climb",
+        name: "爬墙运动 (Wall Climb)",
+        eng: "Shoulder Flexion Wall Slide",
+        desc: "改善肩关节前屈活动度。肩周炎康复经典动作。",
+        instructions: [
+          "面向墙壁站立，手指放墙上",
+          "手指缓慢向上'走路'，直到有牵拉感",
+          "保持15秒后缓慢下移",
+          "重复8-10次。记录最高点追踪进展"
+        ],
+        pills: [{text:"活动度训练",c:""},{text:"8-10次",c:""}],
+        anim: "wallClimb"
+      },
+      {
+        id: "scap-squeeze",
+        name: "肩胛骨夹紧 (Scap Squeeze)",
+        eng: "Scapular Retraction / Shoulder Blade Squeeze",
+        desc: "强化菱形肌和中下斜方肌，改善圆肩驼背姿势。",
+        instructions: [
+          "坐直或站直，双臂自然垂于体侧",
+          "将双肩向后、向下夹紧肩胛骨",
+          "想象肩胛骨中间夹一支笔",
+          "保持5秒放松。重复15次，每天2组"
+        ],
+        pills: [{text:"姿势矫正",c:""},{text:"15次×2组",c:""}],
+        anim: "scapSqueeze"
+      }
+    ]
+  },
+  back: {
+    label: "腰背康复",
+    tips: "下背痛急性期（48小时内）以休息和冰敷为主。慢性期才开始核心稳定训练。如出现腿部放射性疼痛/麻木，需先排除椎间盘突出。",
+    exercises: [
+      {
+        id: "pelvic-tilt",
+        name: "骨盆后倾 (Pelvic Tilt)",
+        eng: "Pelvic Tilt / Posterior Pelvic Rotation",
+        desc: "激活腹横肌和多裂肌，学习腰椎-骨盆控制。几乎所有腰背康复的第一步。",
+        instructions: [
+          "仰卧屈膝，双脚平放，手臂放体侧",
+          "收紧腹部和臀部，将腰部轻轻压向地面",
+          "保持5秒，正常呼吸，不要憋气",
+          "放松。重复15次，每天2组"
+        ],
+        pills: [{text:"核心激活",c:""},{text:"15次×2组",c:""},{text:"基础动作",c:"caution"}],
+        anim: "pelvicTilt"
+      },
+      {
+        id: "bridging",
+        name: "桥式运动 (Bridging)",
+        eng: "Glute Bridge / Supine Hip Extension",
+        desc: "强化臀大肌和腘绳肌，减轻腰椎负荷。腰背康复核心训练动作。",
+        instructions: [
+          "仰卧屈膝，双脚与髋同宽，手臂放体侧",
+          "收紧臀部，将髋部向上抬起至肩-髋-膝成一直线",
+          "保持5-8秒，全程臀部发力而非腰部",
+          "缓慢放下。重复12-15次，每天2组"
+        ],
+        pills: [{text:"强化训练",c:""},{text:"12-15次×2组",c:""}],
+        anim: "bridging"
+      },
+      {
+        id: "bird-dog",
+        name: "鸟狗式 (Bird Dog)",
+        eng: "Quadruped Arm-Leg Raise",
+        desc: "核心稳定性训练经典动作，协调腹横肌、多裂肌和盆底肌共同收缩。",
+        instructions: [
+          "四点跪位：手在肩下、膝在髋下，脊柱中立",
+          "缓慢抬起左臂前伸 + 右腿后伸，保持躯干不动",
+          "保持3-5秒，注意不要塌腰或拱背",
+          "换对侧。每侧8-10次"
+        ],
+        pills: [{text:"核心稳定性",c:""},{text:"每侧8-10次",c:""}],
+        anim: "birdDog"
+      },
+      {
+        id: "knee-to-chest",
+        name: "膝抱胸拉伸 (Knee to Chest)",
+        eng: "Single Knee to Chest Stretch",
+        desc: "温和拉伸下背部肌肉，缓解腰部紧张和轻度椎间盘不适。",
+        instructions: [
+          "仰卧屈膝，将一侧膝盖抱向胸部",
+          "双手抱住大腿后侧或胫骨前方",
+          "轻柔拉向胸部，感到腰部牵拉感，保持20秒",
+          "换腿。每侧3次"
+        ],
+        pills: [{text:"柔韧性训练",c:""},{text:"每侧20秒×3次",c:""}],
+        anim: "kneeToChest"
+      }
+    ]
+  },
+  knee: {
+    label: "膝关节康复",
+    tips: "膝关节训练以股四头肌和腘绳肌力量为主。避免深蹲超过90°，尤其在髌股关节疼痛时。训练后冰敷15分钟可减轻炎症反应。",
+    exercises: [
+      {
+        id: "quad-set",
+        name: "股四头肌等长收缩 (Quad Set)",
+        eng: "Quadriceps Isometric Setting",
+        desc: "膝关节术后/损伤早期最重要的基础训练，不产生关节活动即可激活股四头肌。",
+        instructions: [
+          "坐位或仰卧，患腿伸直",
+          "将膝盖窝用力向下压，收紧大腿前侧肌肉",
+          "可放一条卷起的毛巾在膝下辅助感知",
+          "保持10秒放松。重复15-20次，每天多次"
+        ],
+        pills: [{text:"基础动作",c:"caution"},{text:"15-20次",c:""},{text:"术后必备",c:""}],
+        anim: "quadSet"
+      },
+      {
+        id: "straight-leg-raise",
+        name: "直腿抬高 (Straight Leg Raise)",
+        eng: "Straight Leg Raise (SLR)",
+        desc: "强化股四头肌和髋屈肌，不增加膝关节负荷，适合膝骨关节炎和术后早期。",
+        instructions: [
+          "仰卧，健腿屈膝，患腿伸直",
+          "收紧大腿肌肉，缓慢抬高患腿至约30-45°",
+          "保持5秒，缓慢放下",
+          "重复12-15次，每天2组"
+        ],
+        pills: [{text:"强化训练",c:""},{text:"12-15次×2组",c:""}],
+        anim: "straightLegRaise"
+      },
+      {
+        id: "heel-slide",
+        name: "足跟滑动 (Heel Slide)",
+        eng: "Heel Slide Knee Flexion",
+        desc: "改善膝关节屈曲活动度，适用于术后僵硬和关节炎患者。",
+        instructions: [
+          "仰卧或坐位，患腿伸直",
+          "缓慢将足跟向臀部滑动，屈膝至最大角度",
+          "在轻度牵拉感处保持5秒",
+          "缓慢滑回伸直位。重复15次"
+        ],
+        pills: [{text:"活动度训练",c:""},{text:"15次",c:""}],
+        anim: "heelSlide"
+      },
+      {
+        id: "seated-knee-ext",
+        name: "坐位伸膝 (Seated Knee Extension)",
+        eng: "Seated Terminal Knee Extension",
+        desc: "针对性强化股内侧斜肌（VMO），改善髌股关节稳定性和伸膝末期控制。",
+        instructions: [
+          "坐于椅子上，大腿有支撑，小腿自然下垂",
+          "缓慢伸直患侧膝关节至完全伸展",
+          "在完全伸直位保持3秒并收紧股四头肌",
+          "缓慢放下。重复15次，每天2组"
+        ],
+        pills: [{text:"VMO强化",c:""},{text:"15次×2组",c:""}],
+        anim: "seatedKneeExt"
+      }
+    ]
+  }
+};
+
+// ======= STATE =======
+let region = "neck";
+let exIndex = 0;
+let frame = 0;
+let playing = true;
+let animId = null;
+let countdownVal = 0;
+let countdownInterval = null;
+
+// ======= DOM =======
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const exTabs = document.getElementById("exTabs");
+const infoPanel = document.getElementById("infoPanel");
+const tipsBox = document.getElementById("tipsBox");
+
+// ======= Human figure drawing =======
+function drawBody(pose) {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const cx = W / 2, topY = 50;
+
+  function head(y) {
+    ctx.beginPath();
+    ctx.ellipse(cx, y, 20, 24, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#fbd38d";
+    ctx.fill();
+    ctx.strokeStyle = "#b7791f";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    // Eyes
+    ctx.fillStyle = "#2d3748";
+    ctx.beginPath(); ctx.arc(cx - 7, y - 4, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 7, y - 4, 3, 0, Math.PI * 2); ctx.fill();
+    // Mouth
+    ctx.beginPath();
+    ctx.arc(cx, y + 8, 5, 0.1, Math.PI - 0.1);
+    ctx.strokeStyle = "#2d3748"; ctx.lineWidth = 1.5; ctx.stroke();
+    return y + 24;
+  }
+
+  function neck(y) {
+    ctx.strokeStyle = "#b7791f";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx, y + 16); ctx.stroke();
+  }
+
+  function torso(y, tilt) {
+    tilt = tilt || 0;
+    ctx.save();
+    ctx.translate(cx, y);
+    ctx.rotate(tilt * Math.PI / 180);
+    ctx.fillStyle = "#4299e1";
+    ctx.fillRect(-22, 0, 44, 70);
+    ctx.strokeStyle = "#2b6cb0";
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(-22, 0, 44, 70);
+    ctx.restore();
+  }
+
+  function shoulder(y) {
+    ctx.strokeStyle = "#b7791f";
+    ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(cx - 28, y); ctx.lineTo(cx + 28, y); ctx.stroke();
+  }
+
+  function arm(side, shoulderY, ang, forearmAng) {
+    const s = side === "L" ? -1 : 1;
+    const upperLen = 42;
+    const forearmLen = 36;
+    const ax = cx + s * 28;
+    const ay = shoulderY;
+    const aRad = ang * Math.PI / 180;
+    const elbowX = ax + Math.sin(aRad) * upperLen;
+    const elbowY = ay + Math.cos(aRad) * upperLen;
+    // Upper arm
+    ctx.strokeStyle = "#b7791f";
+    ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(elbowX, elbowY); ctx.stroke();
+    // Forearm
+    const fRad = (ang + (forearmAng || 0)) * Math.PI / 180;
+    const wristX = elbowX + Math.sin(fRad) * forearmLen;
+    const wristY = elbowY + Math.cos(fRad) * forearmLen;
+    ctx.strokeStyle = "#b7791f";
+    ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(elbowX, elbowY); ctx.lineTo(wristX, wristY); ctx.stroke();
+    // Hand dot
+    ctx.fillStyle = "#fbd38d";
+    ctx.beginPath(); ctx.arc(wristX, wristY, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#b7791f";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    return { elbowX, elbowY, wristX, wristY };
+  }
+
+  function legs(y, leftAng, rightAng, kneeAngL, kneeAngR) {
+    const hipLen = 46;
+    const shinLen = 40;
+    function leg(side, ang, kneeAng) {
+      const s = side === "L" ? -1 : 1;
+      const hx = cx + s * 12;
+      const hy = y;
+      const aRad = ang * Math.PI / 180;
+      const kneeX = hx + Math.sin(aRad) * hipLen;
+      const kneeY = hy + Math.cos(aRad) * hipLen;
+      // Thigh
+      ctx.strokeStyle = "#b7791f";
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(kneeX, kneeY); ctx.stroke();
+      // Knee joint
+      ctx.fillStyle = "#e53e3e";
+      ctx.beginPath(); ctx.arc(kneeX, kneeY, 5, 0, Math.PI * 2); ctx.fill();
+      // Shin
+      const kRad = (ang + (kneeAng || 0)) * Math.PI / 180;
+      const footX = kneeX + Math.sin(kRad) * shinLen;
+      const footY = kneeY + Math.cos(kRad) * shinLen;
+      ctx.strokeStyle = "#b7791f";
+      ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(kneeX, kneeY); ctx.lineTo(footX, footY); ctx.stroke();
+      // Foot
+      ctx.fillStyle = "#2d3748";
+      ctx.fillRect(footX - 10, footY - 2, 22, 8);
+      return { kneeX, kneeY, footX, footY };
+    }
+    const l = leg("L", leftAng, kneeAngL);
+    const r = leg("R", rightAng, kneeAngR);
+    return { left: l, right: r };
+  }
+
+  // Dispatch by animation type
+  const neckY = topY + 24;
+  const shoulderY = neckY + 16;
+
+  if (pose.anim === "chinTuck") {
+    const progress = (frame % 120) / 120;
+    const tuckHeadX = progress < 0.5
+      ? Math.sin(progress * 2 * Math.PI) * 6
+      : Math.sin((1 - progress) * 2 * Math.PI) * 6;
+    head(topY);
+    neck(neckY);
+    ctx.save();
+    ctx.translate(tuckHeadX, 0);
+    ctx.restore();
+    shoulder(shoulderY);
+    torso(shoulderY, 0);
+    arm("L", shoulderY, 20, 0);
+    arm("R", shoulderY, -20, 0);
+    legs(shoulderY + 70, 5, -5, 0, 0);
+
+    // Arrow
+    ctx.strokeStyle = "#e53e3e";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    ctx.moveTo(cx + tuckHeadX + (tuckHeadX > 0 ? -30 : 30), topY);
+    ctx.lineTo(cx + tuckHeadX + (tuckHeadX > 0 ? 30 : -30), topY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else if (pose.anim === "neckRotation") {
+    head(topY + 2);
+    neck(neckY);
+    const progress = (frame % 180) / 180;
+    const rotAng = Math.sin(progress * Math.PI * 2) * 40;
+    ctx.save();
+    ctx.translate(cx, topY);
+    ctx.rotate(rotAng * Math.PI / 180);
+    ctx.translate(-cx, -topY);
+    head(topY + 2);
+    ctx.restore();
+    neck(neckY);
+    shoulder(shoulderY);
+    torso(shoulderY, 0);
+    arm("L", shoulderY, 20, 0);
+    arm("R", shoulderY, -20, 0);
+    legs(shoulderY + 70, 5, -5, 0, 0);
+
+    // Arrow showing rotation
+    ctx.strokeStyle = "#e53e3e";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.arc(cx, topY + 12, 30, -Math.PI / 2, -Math.PI / 2 + rotAng * Math.PI / 180, rotAng > 0);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else if (pose.anim === "neckSideBend") {
+    const progress = (frame % 160) / 160;
+    const bend = Math.sin(progress * Math.PI * 2) * 15;
+    ctx.save();
+    ctx.translate(cx, topY - 10);
+    ctx.rotate(bend * Math.PI / 180);
+    ctx.translate(-cx, -(topY - 10));
+    head(topY + 2);
+    neck(neckY);
+    shoulder(shoulderY + 4);
+    torso(shoulderY + 4, bend * 0.3);
+    ctx.restore();
+    // Use the arm drawing for the hand-on-head
+    const handY = topY - 2 + Math.abs(Math.sin(progress * Math.PI * 2)) * 14;
+    arm("L", shoulderY + 4, -80 + Math.abs(Math.sin(progress * Math.PI * 2)) * 30, -50);
+    arm("R", shoulderY + 4, -20, 0);
+    legs(shoulderY + 74, 5, -5, 0, 0);
+  } else if (pose.anim === "pendulum") {
+    const progress = (frame % 200) / 200;
+    const torsoTilt = 50;
+    const swing = Math.sin(progress * Math.PI * 2) * 25;
+    head(topY + 20);
+    neck(neckY + 20);
+    ctx.save();
+    ctx.translate(cx, shoulderY + 70);
+    ctx.rotate(torsoTilt * Math.PI / 180);
+    ctx.translate(-cx, -(shoulderY + 70));
+    torso(shoulderY + 20, 0);
+    ctx.restore();
+    shoulder(shoulderY + 90);
+    arm("L", shoulderY + 90, 30, 0);
+    arm("R", shoulderY + 90, -70 + swing, 0);
+    legs(shoulderY + 90, 2, -2, 0, 0);
+    // Pendulum arc
+    ctx.strokeStyle = "#e53e3e";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.arc(cx + 28, shoulderY + 90, 78, (-100) * Math.PI / 180, (-40) * Math.PI / 180);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else if (pose.anim === "wallClimb") {
+    const progress = (frame % 180) / 180;
+    const climbH = Math.abs(Math.sin(progress * Math.PI)) * 130;
+    head(topY);
+    neck(neckY);
+    shoulder(shoulderY);
+    torso(shoulderY, 0);
+    arm("L", shoulderY, 30, 0);
+    const ang = -(90 - climbH * 0.65);
+    arm("R", shoulderY, ang, 0);
+    legs(shoulderY + 70, 3, -3, 0, 0);
+    // Wall
+    ctx.strokeStyle = "#a0aec0";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 4]);
+    ctx.beginPath();
+    ctx.moveTo(cx + 70, shoulderY + 70);
+    ctx.lineTo(cx + 70, shoulderY - 50);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#a0aec0";
+    ctx.font = "12px sans-serif";
+    ctx.fillText("墙", cx + 58, shoulderY - 58);
+  } else if (pose.anim === "scapSqueeze") {
+    const progress = (frame % 100) / 100;
+    const squeeze = progress < 0.4 ? progress / 0.4 : (1 - progress) / 0.6;
+    head(topY);
+    neck(neckY);
+    shoulder(shoulderY);
+    torso(shoulderY, 0);
+    const armShrink = squeeze * 8;
+    arm("L", shoulderY, 25 - armShrink * 0.5, -30 + squeeze * 10);
+    arm("R", shoulderY, -25 + armShrink * 0.5, 30 - squeeze * 10);
+    legs(shoulderY + 70, 3, -3, 0, 0);
+    // Scapula highlight
+    ctx.fillStyle = `rgba(66,153,225,${0.3 + squeeze * 0.5})`;
+    ctx.beginPath();
+    ctx.ellipse(cx - 16, shoulderY + 16, 10, 14, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(cx + 16, shoulderY + 16, 10, 14, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (pose.anim === "pelvicTilt") {
+    head(topY);
+    neck(neckY);
+    shoulder(shoulderY);
+    torso(shoulderY, 0);
+    arm("L", shoulderY, -40, -80);
+    arm("R", shoulderY, 40, 80);
+    const progress = (frame % 100) / 100;
+    const tilt = progress < 0.5 ? -8 : 8;
+    legs(shoulderY + 70, 70 + tilt * 2, -70 - tilt * 2, -120 - tilt, 120 + tilt);
+    // Pelvis highlight
+    ctx.fillStyle = "rgba(66,153,225,0.4)";
+    ctx.fillRect(cx - 20, shoulderY + 50, 40, 20);
+  } else if (pose.anim === "bridging") {
+    const progress = (frame % 120) / 120;
+    const bridgeH = progress < 0.6
+      ? Math.sin((progress / 0.6) * Math.PI * 0.5) * 40
+      : Math.sin(((1 - (progress - 0.6) / 0.4)) * Math.PI * 0.5) * 40;
+    head(topY);
+    neck(neckY);
+    shoulder(shoulderY + bridgeH * 0.15);
+    ctx.save();
+    ctx.translate(0, -bridgeH * 0.6);
+    torso(shoulderY + bridgeH * 0.15, -bridgeH * 0.04);
+    ctx.restore();
+    arm("L", shoulderY + bridgeH * 0.15, -60, -60);
+    arm("R", shoulderY + bridgeH * 0.15, 60, 60);
+    legs(shoulderY + 70 - bridgeH * 0.3, 60, -60, -30, 30);
+    // Height indicator
+    if (bridgeH > 10) {
+      ctx.strokeStyle = "#e53e3e";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(cx + 60, shoulderY + 70);
+      ctx.lineTo(cx + 60, shoulderY + 70 - bridgeH * 0.8);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  } else if (pose.anim === "birdDog") {
+    head(topY);
+    neck(neckY);
+    shoulder(shoulderY);
+    torso(shoulderY, 0);
+    const progress = (frame % 160) / 160;
+    const phase = progress < 0.5 ? progress * 2 : (1 - progress) * 2;
+    const ext = Math.sin(phase * Math.PI) * 50;
+    arm("L", shoulderY, -140 - ext * 0.3, 0);
+    arm("R", shoulderY, -20 + (progress > 0.5 ? ext * 0.3 : 0), 0);
+    const legExt = (progress < 0.5) ? ext : -ext;
+    legs(shoulderY + 70, 10 - legExt * 0.6, 10 + legExt * 0.6, 0, 0);
+    // Balance
+    ctx.fillStyle = "rgba(66,153,225,0.15)";
+    ctx.beginPath();
+    ctx.ellipse(cx, shoulderY + 35, 28, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (pose.anim === "kneeToChest") {
+    head(topY);
+    neck(neckY);
+    shoulder(shoulderY);
+    torso(shoulderY, 0);
+    arm("L", shoulderY, -20, -30);
+    const progress = (frame % 140) / 140;
+    const pull = Math.sin(progress * Math.PI) * 50;
+    arm("R", shoulderY, -70 - pull * 0.2, -50);
+    legs(shoulderY + 70, 40 + pull * 1.5, 10, -120 + pull * 0.5, 0);
+    // Knee highlight
+    ctx.fillStyle = "rgba(66,153,225,0.4)";
+    ctx.beginPath();
+    ctx.arc(cx - 20, shoulderY + 50 + pull * 0.5, 8, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (pose.anim === "quadSet") {
+    head(topY);
+    neck(neckY);
+    shoulder(shoulderY);
+    torso(shoulderY, 0);
+    arm("L", shoulderY, -50, -80);
+    arm("R", shoulderY, 50, 80);
+    const progress = (frame % 100) / 100;
+    const contract = progress < 0.4 ? progress / 0.4 : (1 - progress) / 0.6;
+    legs(shoulderY + 70, 10, 10, 0, 0);
+    // Muscle highlight
+    ctx.fillStyle = `rgba(229,62,62,${0.2 + contract * 0.4})`;
+    ctx.fillRect(cx + 4, shoulderY + 72, 16, 46);
+    // Arrow
+    ctx.fillStyle = "#e53e3e";
+    ctx.font = "bold 14px sans-serif";
+    ctx.fillText("↓ 收紧!", cx - 20, shoulderY + 55);
+  } else if (pose.anim === "straightLegRaise") {
+    head(topY);
+    neck(neckY);
+    shoulder(shoulderY);
+    torso(shoulderY, 0);
+    arm("L", shoulderY, -50, -80);
+    arm("R", shoulderY, 50, 80);
+    const progress = (frame % 120) / 120;
+    const raise = Math.sin(progress * Math.PI) * 45;
+    legs(shoulderY + 70, 10, raise, 0, -raise);
+  } else if (pose.anim === "heelSlide") {
+    head(topY);
+    neck(neckY);
+    shoulder(shoulderY);
+    torso(shoulderY, 0);
+    arm("L", shoulderY, -50, -80);
+    arm("R", shoulderY, 50, 80);
+    const progress = (frame % 120) / 120;
+    const flex = Math.sin(progress * Math.PI) * 80;
+    legs(shoulderY + 70, 10 + flex * 0.6, 10, -flex * 1.8, 0);
+  } else if (pose.anim === "seatedKneeExt") {
+    head(topY);
+    neck(neckY);
+    shoulder(shoulderY);
+    torso(shoulderY, 0);
+    arm("L", shoulderY, -50, -80);
+    arm("R", shoulderY, 50, 80);
+    const progress = (frame % 100) / 100;
+    const ext = progress < 0.5 ? progress * 2 : (1 - progress) * 2;
+    legs(shoulderY + 70, -10 + ext * 60, 10, ext * 80, 0);
+  }
+}
+
+// ======= Render info panel =======
+function renderInfo() {
+  const ex = DATA[region].exercises[exIndex];
+  let html = `<h2>${ex.name}</h2>`;
+  html += `<div class="eng">${ex.eng}</div>`;
+  html += `<div class="desc">${ex.desc}</div>`;
+  html += `<ul class="instructions">`;
+  ex.instructions.forEach(i => { html += `<li>${i}</li>`; });
+  html += `</ul>`;
+  html += `<div class="pills">`;
+  ex.pills.forEach(p => {
+    html += `<span class="pill ${p.c}">${p.text}</span>`;
+  });
+  html += `</div>`;
+  html += `<div class="controls">
+    <button class="ctrl-btn" id="btnPrev">◀ 上一动作</button>
+    <button class="ctrl-btn primary" id="btnPlayPause">${playing ? '⏸ 暂停' : '▶ 播放'}</button>
+    <button class="ctrl-btn" id="btnNext">下一动作 ▶</button>
+  </div>`;
+  infoPanel.innerHTML = html;
+
+  // Bind
+  document.getElementById("btnPrev").onclick = () => {
+    const exercises = DATA[region].exercises;
+    exIndex = (exIndex - 1 + exercises.length) % exercises.length;
+    frame = 0;
+    renderTabs();
+  };
+  document.getElementById("btnPlayPause").onclick = () => {
+    playing = !playing;
+    renderTabs();
+  };
+  document.getElementById("btnNext").onclick = () => {
+    const exercises = DATA[region].exercises;
+    exIndex = (exIndex + 1) % exercises.length;
+    frame = 0;
+    renderTabs();
+  };
+}
+
+// ======= Render exercise tabs =======
+function renderTabs() {
+  const exercises = DATA[region].exercises;
+  let html = "";
+  exercises.forEach((ex, i) => {
+    html += `<button class="ex-tab${i === exIndex ? ' active' : ''}" data-i="${i}">${ex.name}</button>`;
+  });
+  exTabs.innerHTML = html;
+  exTabs.querySelectorAll(".ex-tab").forEach(btn => {
+    btn.onclick = () => {
+      exIndex = parseInt(btn.dataset.i);
+      frame = 0;
+      renderTabs();
+    };
+  });
+  renderInfo();
+}
+
+// ======= Region switch =======
+document.getElementById("categories").addEventListener("click", e => {
+  const btn = e.target.closest(".cat-btn");
+  if (!btn) return;
+  document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  region = btn.dataset.region;
+  exIndex = 0;
+  frame = 0;
+  tipsBox.querySelector("p").textContent = DATA[region].tips;
+  renderTabs();
+});
+
+// ======= Animation loop =======
+function animate() {
+  const ex = DATA[region].exercises[exIndex];
+  drawBody({ anim: ex.anim });
+  if (playing) frame++;
+  animId = requestAnimationFrame(animate);
+}
+
+// ======= Init =======
+tipsBox.querySelector("p").textContent = DATA.neck.tips;
+renderTabs();
+animate();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>肌肉骨骼疼痛 · 家庭康复训练演示</title>
+<style>
+:root{--p:#2563eb;--pl:#dbeafe;--pd:#1e40af;--bg:#f8fafc;--c:#fff;--t:#1e293b;--t2:#64748b;--b:#e2e8f0;--r:#ef4444;--w:#f59e0b;--g:#10b981;--s:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.04)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--t);min-height:100vh;-webkit-font-smoothing:antialiased}
+.container{max-width:1060px;margin:0 auto;padding:20px 16px 40px}
+.header{text-align:center;padding:12px 0 8px}
+.header h1{font-size:1.55rem;font-weight:700;color:var(--t)}
+.header .sub{font-size:.85rem;color:var(--t2);margin-top:3px}
+.nav-row{text-align:center;margin:16px 0}
+.nav-pills{display:inline-flex;gap:6px;background:var(--c);border-radius:36px;padding:5px;box-shadow:var(--s)}
+.nav-btn{padding:9px 18px;border-radius:30px;border:none;cursor:pointer;font-size:.84rem;font-weight:600;color:var(--t2);background:transparent;transition:all .2s}
+.nav-btn:hover{color:var(--p);background:var(--pl)}
+.nav-btn.sel{background:var(--p);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.3)}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}
+.ex-list{display:flex;flex-direction:column;gap:7px}
+.ex-card{background:var(--c);border-radius:14px;padding:13px 15px;cursor:pointer;border:2px solid transparent;transition:all .18s}
+.ex-card:hover{border-color:var(--pl);background:#fafbff}
+.ex-card.sel{border-color:var(--p);background:linear-gradient(135deg,#eff6ff,#dbeafe)}
+.ex-card .n{font-size:.9rem;font-weight:700;color:var(--t)}
+.ex-card .e{font-size:.72rem;color:var(--t2);margin-top:2px}
+.ex-card .tags{display:flex;gap:5px;margin-top:7px}
+.tag{font-size:.68rem;padding:3px 9px;border-radius:16px;font-weight:600}
+.tag.sets{background:#f0fdf4;color:#166534}
+.tag.type{background:#eff6ff;color:#1e40af}
+.tag.caution{background:#fef2f2;color:#991b1b}
+.main{background:var(--c);border-radius:18px;box-shadow:var(--s);overflow:hidden}
+.main-top{padding:18px 22px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center}
+.main-top h2{font-size:1.15rem;font-weight:700}
+.main-top .rep{font-size:2rem;font-weight:800;color:var(--p);font-variant-numeric:tabular-nums}
+.svg-wrap{display:flex;justify-content:center;align-items:center;padding:12px 0 6px;background:#fafcff;min-height:350px}
+.timer-wrap{height:3px;background:var(--b);margin:0 22px 14px;border-radius:2px;overflow:hidden}
+.timer-fill{height:100%;background:var(--p);border-radius:2px;width:0;transition:width .1s linear}
+.breath{display:flex;align-items:center;gap:6px;justify-content:center;padding:6px;font-size:.78rem;font-weight:600}
+.bdot{width:9px;height:9px;border-radius:50%;transition:all .3s}
+.bdot.inhale{background:var(--g);box-shadow:0 0 10px rgba(16,185,129,.4)}
+.bdot.exhale{background:var(--w);box-shadow:0 0 10px rgba(245,158,11,.4)}
+.bdot.hold{background:var(--r);box-shadow:0 0 10px rgba(239,68,68,.4)}
+.ctrls{display:flex;gap:10px;padding:14px 22px;border-top:1px solid var(--b);justify-content:center}
+.cbtn{padding:9px 18px;border-radius:10px;border:1.5px solid var(--b);background:var(--c);cursor:pointer;font-size:.82rem;font-weight:600;transition:all .15s;display:flex;align-items:center;gap:5px}
+.cbtn:hover{border-color:var(--p)}
+.cbtn.play{background:var(--p);color:#fff;border-color:var(--p);padding:9px 26px}
+.cbtn.play:hover{background:var(--pd)}
+.cbtn.play.paused{background:var(--g)}
+.steps{padding:0 22px 18px}
+.steps h4{font-size:.78rem;font-weight:700;color:var(--t2);letter-spacing:.03em;margin-bottom:8px}
+.step{display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:.85rem;line-height:1.5}
+.sn{width:22px;height:22px;border-radius:50%;background:var(--pl);color:var(--p);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex-shrink:0;margin-top:2px}
+@media(max-width:768px){.grid{grid-template-columns:1fr}.nav-pills{flex-wrap:wrap;display:flex}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><h1>🏥 肌肉骨骼疼痛 · 家庭康复训练</h1><p class="sub">Kisner 治疗性运动 + NICE NG59 循证指南 · 缓慢轻柔 · 无痛原则</p></div>
+<div class="nav-row"><div class="nav-pills" id="nav"></div></div>
+<div class="grid"><div class="ex-list" id="exList"></div><div class="main" id="mainDisp"></div></div>
+</div>

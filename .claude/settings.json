@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "msk-pain-rehab-agent": {
+      "command": "python",
+      "args": ["mcp_server/server.py"],
+      "cwd": "D:\\智能体\\msk-pain-rehab-agent"
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python mcp_server/*)",
+      "Bash(find *)",
+      "Bash(cat *)",
+      "Bash(grep *)",
+      "Bash(mkdir *)",
+      "Bash(ls *)",
+      "Bash(wc *)",
+      "Bash(head *)",
+      "Bash(tail *)"
+    ]
+  }
+}

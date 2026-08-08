@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android/Capacitor
+android/app/build/
+android/build/
+android/.gradle/
+android/captures/
+android/local.properties
+
+# Large binaries & output
+*.keystore
+!debug.keystore
+
+# Screenshots & temp
+screenshots/
+temp_*.txt
+_extracted/
+_temp_*.png
+
+# Python cache (for build scripts)
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+npm-debug.log*
+
+# Images (large binary)
+*.jpg
